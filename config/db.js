@@ -1,17 +1,12 @@
-const db = require('../models');
+const { sequelize } = require("../models");
 
-async function connectDatabase() {
-    try {
-        await db.sequelize.authenticate();
-        console.log('Database connected successfully');
-
-        await db.sequelize.sync({ alter: true });
-        console.log('Database synchronized');
-
-    } catch (err) {
-        console.error(' Database connection failed:', err.message);
-        process.exit(1);
-    }
-}
+const connectDatabase = async () => {
+  await sequelize.authenticate();
+  console.log("Koneksi database berhasil");
+};
 
 module.exports = connectDatabase;
+
+if (require.main === module) {
+  app.listen(process.env.PORT || 3000, () => console.log("Server jalan"));
+}
